@@ -221,12 +221,12 @@ html:active-view-transition-type(back)::view-transition-new(page){animation-name
 /* ---- motion, part 2: reading under the lamp ---- */
 /* reading progress: a thin line of lamplight along the header fills as you read */
 @supports (animation-timeline:scroll()){
-  .site-header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 70%,transparent) 70%,var(--accent));box-shadow:0 0 10px color-mix(in srgb,var(--accent) 45%,transparent);transform-origin:0 50%;transform:scaleX(0);animation:wick linear both;animation-timeline:scroll(root)}
+  .site-header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 70%,transparent) 70%,var(--accent));transform-origin:0 50%;transform:scaleX(0);animation:wick linear both;animation-timeline:scroll(root)}
   @keyframes wick{to{transform:scaleX(1)}}
 }
 /* contents: one ribbon marker glides to the section being read */
 .toc>ol{position:relative}
-.toc-mark{position:absolute;left:0;top:0;width:2px;height:1px;border-radius:2px;background:var(--accent);box-shadow:0 0 8px color-mix(in srgb,var(--accent) 55%,transparent);transform-origin:0 0;opacity:0;pointer-events:none;transition:transform 480ms var(--ease-soft-spring),opacity 300ms ease}
+.toc-mark{position:absolute;left:0;top:0;width:2px;height:1px;border-radius:2px;background:var(--accent);transform-origin:0 0;opacity:0;pointer-events:none;transition:transform 480ms var(--ease-soft-spring),opacity 300ms ease}
 .toc-mark.on{opacity:1}
 .toc a{transition:color 200ms ease,background-color 150ms ease,transform 320ms var(--ease-out)}
 .toc a[aria-current]{transform:translateX(3px)}
