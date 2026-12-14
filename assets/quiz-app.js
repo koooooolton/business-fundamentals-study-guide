@@ -246,12 +246,41 @@ addEventListener("resize", () => { if (calcEl.style.left && !calcEl.hidden) calc
 document.addEventListener("pointerdown", e => calcEl.classList.toggle("dim", !e.target.closest("#calc, #calcBtn")), true);
 calcEl.addEventListener("mousedown", e => { if (e.target.closest("[data-k]")) e.preventDefault(); }); // keep the caret in the input
 
+// confetti: about 30 paper scraps thrown up from the pointer, then falling under gravity and fading
+function confetti(x, y) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cs = getComputedStyle(document.documentElement), colors = ["--accent", "--good", "--link", "--bad", "--strong"].map(v => cs.getPropertyValue(v).trim());
+  const box = document.createElement("div");
+  box.style.cssText = `position:fixed;left:${x}px;top:${y}px;width:0;height:0;pointer-events:none;z-index:60`;
+  box.setAttribute("aria-hidden", "true");
+  let left = 0;
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement("i"), round = Math.random() < .3, w = round ? 6 : 4 + Math.random() * 4;
+    p.style.cssText = `position:absolute;left:${-w / 2}px;top:-4px;width:${w}px;height:${round ? 6 : 8 + Math.random() * 5}px;border-radius:${round ? "50%" : "1px"};background:${colors[i % colors.length]}`;
+    box.appendChild(p);
+    const a = -Math.PI / 2 + (Math.random() - .5) * 2.1, v = 90 + Math.random() * 120;
+    const dx = Math.cos(a) * v, dy = Math.sin(a) * v, r = (Math.random() - .5) * 720;
+    p.animate([
+      { transform: "translate(0,0) rotate(0deg)", opacity: 1, easing: "cubic-bezier(.15,.7,.35,1)" },
+      { transform: `translate(${dx}px,${dy}px) rotate(${r / 2}deg)`, opacity: 1, offset: .42, easing: "cubic-bezier(.45,0,.85,.55)" },
+      { transform: `translate(${dx * 1.35}px,${dy + 160 + Math.random() * 90}px) rotate(${r}deg)`, opacity: 0 }
+    ], { duration: 1000 + Math.random() * 500, delay: Math.random() * 60, fill: "both" }).onfinish = () => { if (++left === 30) box.remove(); };
+  }
+  document.body.appendChild(box);
+}
+
 document.addEventListener("click", e => {
   const t = e.target.closest("button");
   if (!t) { if (document.body.classList.contains("rail-open") && !e.target.closest(".rail")) closeRail(); return; }
   if (t.dataset.k) return calcKey(t.dataset.k);
   if (!Q.length) return;
-  if (t.dataset.opt) return answer(t.dataset.opt);
+  if (t.dataset.opt) {
+    const q = Q[st.cur], fresh = !st.answers[q.id];
+    answer(t.dataset.opt);
+    // a real pointer click (detail > 0, not Enter/Space) on the right answer gets a burst of confetti
+    if (fresh && e.detail > 0 && t.dataset.opt === q.ans) confetti(e.clientX, e.clientY);
+    return;
+  }
   if (t.dataset.mode) { if (t.dataset.mode !== mode) { closeRail(); setMode(t.dataset.mode, true); window.scrollTo({top: 0, behavior: "smooth"}); } return; }
   if (t.dataset.go !== undefined) { const i = +t.dataset.go; if (st.queue && !st.queue.includes(i)) st.queue = null; return go(i); }
   if (t.dataset.sec !== undefined) { const s = SECS[+t.dataset.sec]; st.queue = null; const first = s.idx.find(i => !res(i)); return go(first === undefined ? s.idx[0] : first); }
