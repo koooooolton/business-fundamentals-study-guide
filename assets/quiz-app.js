@@ -128,7 +128,7 @@ function prevIndex() {
   if (st.queue) { const p = st.queue.indexOf(st.cur); return p > 0 ? st.queue[p - 1] : null; }
   return st.cur > 0 ? st.cur - 1 : null;
 }
-function go(i, focus = true) { st.cur = i; save(); renderQuestion(focus); window.scrollTo({top: 0, behavior: "smooth"}); closeRail(); }
+function go(i, focus = true) { document.body.dataset.dir = i < st.cur ? "back" : "fwd"; st.cur = i; save(); renderQuestion(focus); window.scrollTo({top: 0, behavior: "smooth"}); closeRail(); }
 
 function next() {
   if (view === "summary") { const b = $("#cont"); if (b) b.click(); return; }
@@ -267,7 +267,10 @@ document.addEventListener("click", e => {
   }
 });
 
+// keyboard moves stay quick: no sliding for actions repeated many times a minute
+document.addEventListener("pointerdown", () => document.body.classList.remove("kbd"), true);
 document.addEventListener("keydown", e => {
+  document.body.classList.add("kbd");
   if (e.metaKey || e.ctrlKey || e.altKey || !Q.length) return;
   if (e.key === "Escape") return calcOpen() ? toggleCalc(false) : closeRail();
   if (e.target.closest && e.target.closest("#calc")) return;

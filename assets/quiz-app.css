@@ -209,3 +209,19 @@ kbd{font:600 .74rem/1 var(--sans);border:1px solid var(--rule-2);border-bottom-w
 .sec .cn{min-width:0}
 .dots{flex-wrap:wrap;justify-content:flex-end}
 @media (max-width:640px){.dots{justify-content:flex-start}}
+
+/* motion, part 2: questions slide the way you move; a glint passes over the right answer */
+.body.swap{animation:q-in .36s var(--ease-out) both}
+[data-dir=back] .body.swap{animation-name:q-in-back}
+.kbd .body.swap{animation:q-fade .14s ease both}
+@keyframes q-in{from{opacity:0;transform:translateX(24px);filter:blur(3px)}}
+@keyframes q-in-back{from{opacity:0;transform:translateX(-24px);filter:blur(3px)}}
+@keyframes q-fade{from{opacity:0}}
+.opt.right{background-image:linear-gradient(100deg,transparent,rgba(255,244,222,.16),transparent);background-size:45% 100%;background-repeat:no-repeat;background-position:-100% 0;animation:glint .95s var(--ease-in-out) .08s both}
+@keyframes glint{to{background-position:220% 0}}
+.dot{transition:background-color .25s ease,border-color .25s ease,color .25s ease,transform .14s var(--ease-out)}
+.dot:active{transform:scale(.92)}
+@media (prefers-reduced-motion:reduce){
+  .body.swap,[data-dir=back] .body.swap{animation:q-fade .2s ease both}
+  .opt.right{animation:none;background-image:none}
+}
