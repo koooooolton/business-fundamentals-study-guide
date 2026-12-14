@@ -1,0 +1,44 @@
+<!doctype html><html lang="en" style="background:#14120f"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>Practice Quiz · BF Study Guide</title>
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/quiz-app.css"></head>
+<body class="quiz-app">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5h9.5A2.5 2.5 0 0 1 17 7v12.5H7.5A2.5 2.5 0 0 1 5 17V4.5zM5 17a2.5 2.5 0 0 1 2.5-2.5H17"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="top-in">
+    <button class="rail-btn" id="railBtn" aria-controls="rail" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg>Chapters</button>
+    <div class="brand">Practice Quiz<small>Business Fundamentals · Chapters 1–13</small></div>
+    <div class="switch" role="group" aria-label="Quiz length"><button data-mode="full">Full <span></span></button><button data-mode="short">Condensed <span></span></button></div>
+    <div class="stats" id="stats"></div>
+    <a class="tool-btn" href="index.html" aria-label="Study guide"><svg class="i"><use href="#i-book"/></svg><span>Study guide</span></a>
+    <button class="tool-btn" id="calcBtn" aria-controls="calc" aria-expanded="false" aria-label="Calculator"><svg class="i"><use href="#i-calc"/></svg><span>Calculator</span></button>
+  </div>
+  <div class="meter"><i id="meter"></i></div>
+</header>
+
+<section class="calc" id="calc" role="dialog" aria-label="Calculator" hidden>
+  <div class="calc-head" id="calcHead" title="Drag to move"><svg class="i"><use href="#i-grip"/></svg>Calculator<button class="calc-x" id="calcClose" aria-label="Close calculator"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="calc-screen"><div class="calc-prev" id="calcPrev"></div><input class="calc-in" id="calcIn" inputmode="none" autocomplete="off" spellcheck="false" aria-label="Expression"><div class="calc-out" id="calcOut" aria-live="polite"></div></div>
+  <div class="calc-pad"><button tabindex="-1" data-k="C" class="fn" aria-label="Clear">C</button><button tabindex="-1" data-k="(" class="fn">(</button><button tabindex="-1" data-k=")" class="fn">)</button><button tabindex="-1" data-k="÷" class="op" aria-label="Divide">÷</button><button tabindex="-1" data-k="7">7</button><button tabindex="-1" data-k="8">8</button><button tabindex="-1" data-k="9">9</button><button tabindex="-1" data-k="×" class="op" aria-label="Multiply">×</button><button tabindex="-1" data-k="4">4</button><button tabindex="-1" data-k="5">5</button><button tabindex="-1" data-k="6">6</button><button tabindex="-1" data-k="−" class="op" aria-label="Minus">−</button><button tabindex="-1" data-k="1">1</button><button tabindex="-1" data-k="2">2</button><button tabindex="-1" data-k="3">3</button><button tabindex="-1" data-k="+" class="op" aria-label="Plus">+</button><button tabindex="-1" data-k="0">0</button><button tabindex="-1" data-k=".">.</button><button tabindex="-1" data-k="back" class="fn" aria-label="Delete">⌫</button><button tabindex="-1" data-k="=" class="eq" aria-label="Equals">=</button></div>
+</section>
+
+<div class="app">
+  <nav class="rail" id="rail" aria-label="Chapters"></nav>
+  <main class="sheet" id="sheet" aria-live="off"><noscript><p class="score-line" style="padding:2rem">The practice quiz needs JavaScript.</p></noscript></main>
+</div>
+<div class="sr" id="announce" aria-live="assertive"></div>
+<script src="assets/nav.js"></script><script src="assets/quiz.js"></script>
+<script src="quizzes/ch01.js"></script><script src="quizzes/ch02.js"></script><script src="quizzes/ch03.js"></script><script src="quizzes/ch04.js"></script><script src="quizzes/ch05.js"></script><script src="quizzes/ch06.js"></script><script src="quizzes/ch07.js"></script><script src="quizzes/ch08.js"></script><script src="quizzes/ch09.js"></script><script src="quizzes/ch10.js"></script><script src="quizzes/ch11.js"></script><script src="quizzes/ch12.js"></script><script src="quizzes/ch13.js"></script>
+<script src="assets/quiz-app.js"></script>
+</body></html>
