@@ -24,7 +24,7 @@
   // progress saved by quiz.html, so the card can say how far you got
   function progress(id) {
     var st = {};
-    try { st = JSON.parse(localStorage.getItem('bf-quiz-full')) || {}; } catch (e) {}
+    try { st = JSON.parse(localStorage.getItem('bf-quiz-full-v2')) || {}; } catch (e) {}
     var a = st.answers || {}, done = 0, right = 0;
     (bank[id] || []).forEach(function (q, i) {
       var k = a[id + '-' + (i + 1)];

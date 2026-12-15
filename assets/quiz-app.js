@@ -34,7 +34,7 @@ function setMode(m, focus) {
   mode = m === "short" ? "short" : "full";
   try { localStorage.setItem("bf-quiz-mode", mode); } catch (e) {}
   Q = mode === "short" ? ALL.filter(q => q.hard) : ALL;
-  KEY = mode === "short" ? "bf-quiz-condensed" : "bf-quiz-full";
+  KEY = mode === "short" ? "bf-quiz-condensed-v2" : "bf-quiz-full-v2"; // v2: question set rewritten, old saved answers no longer match
   SECS = [];
   Q.forEach((q, i) => { let s = SECS[SECS.length - 1]; if (!s || s.ch !== q.ch) SECS.push(s = {ch: q.ch, num: q.num, name: name(CH.find(p => p.id === q.ch)), idx: []}); s.idx.push(i); q.si = SECS.length - 1; });
   st = {answers: {}, cur: 0, queue: null};
