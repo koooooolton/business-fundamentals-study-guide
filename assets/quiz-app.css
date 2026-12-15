@@ -225,3 +225,17 @@ kbd{font:600 .74rem/1 var(--sans);border:1px solid var(--rule-2);border-bottom-w
   .body.swap,[data-dir=back] .body.swap{animation:q-fade .2s ease both}
   .opt.right{animation:none;background-image:none}
 }
+
+/* ---- smooth + glass, part 3 ---- */
+.top{background:color-mix(in srgb,var(--paper) 62%,transparent);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border-bottom-color:var(--glass-edge)}
+.sheet,.calc{background:var(--glass);border-color:var(--glass-edge)}
+.opt{background:color-mix(in srgb,var(--surface) 42%,transparent);box-shadow:var(--glass-hi)}
+.fb-card{background:color-mix(in srgb,var(--surface) 55%,transparent);box-shadow:var(--glass-hi)}
+.dot{background:color-mix(in srgb,var(--surface) 35%,transparent)}
+.rail,.calc{overscroll-behavior:contain}
+/* Full / Condensed: a lit thumb slides between the two instead of swapping instantly */
+.switch{position:relative;isolation:isolate}
+.switch::before{content:"";position:absolute;z-index:-1;top:3px;bottom:3px;left:0;width:var(--w,0);transform:translateX(var(--x,0));border-radius:999px;background:var(--ink);box-shadow:var(--glass-hi)}
+.switch.ready::before{transition:transform .34s var(--ease-drawer),width .34s var(--ease-drawer)}
+.switch.ready button[aria-pressed="true"]{background:none}
+@media (prefers-reduced-motion:reduce){.switch.ready::before{transition:none}}

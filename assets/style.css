@@ -253,3 +253,13 @@ html:active-view-transition-type(back)::view-transition-new(page){animation-name
   .menu li{opacity:0;transform:translateX(-12px);transition:opacity 140ms ease,transform 140ms var(--ease-out)}
   .menu.open li{opacity:1;transform:none;transition:opacity 280ms ease calc(var(--i,0)*14ms + 70ms),transform 420ms var(--ease-drawer) calc(var(--i,0)*14ms + 70ms)}
 }
+
+/* ---- smooth + glass, part 3 ---- */
+/* html already paints the dark base; a transparent body lets the fixed lamp glow show through every glass panel */
+html{background:var(--bg);scrollbar-gutter:stable}
+body{background:transparent}
+/* scrolling a panel to its end stops there instead of dragging the page along */
+.menu,.toc{overscroll-behavior:contain}
+/* browsers without page transitions (Firefox, older Safari) still get a soft arrival */
+@keyframes page-in{from{opacity:0;transform:translateY(10px)}}
+@supports not (view-transition-name:none){@media (prefers-reduced-motion:no-preference){main{animation:page-in .34s var(--ease-out) both}}}

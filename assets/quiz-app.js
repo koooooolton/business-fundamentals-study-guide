@@ -19,6 +19,17 @@ const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>
 const res = i => { const a = st.answers[Q[i].id]; return a ? (a === Q[i].ans ? "ok" : "no") : null; };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 
+// slide the Full / Condensed thumb under the pressed button (no transition until the first placement has painted)
+function placeThumb() {
+  document.querySelectorAll(".switch").forEach(sw => {
+    const on = sw.querySelector('[aria-pressed="true"]'); if (!on) return;
+    sw.style.setProperty("--x", on.offsetLeft + "px"); sw.style.setProperty("--w", on.offsetWidth + "px");
+    if (!sw.classList.contains("ready")) requestAnimationFrame(() => requestAnimationFrame(() => sw.classList.add("ready")));
+  });
+}
+if (document.fonts) document.fonts.ready.then(() => placeThumb());
+addEventListener("resize", () => placeThumb());
+
 function setMode(m, focus) {
   mode = m === "short" ? "short" : "full";
   try { localStorage.setItem("bf-quiz-mode", mode); } catch (e) {}
@@ -32,6 +43,7 @@ function setMode(m, focus) {
   if (st.queue && !st.queue.every(i => i < Q.length)) st.queue = null;
   if (st.queue && !st.queue.includes(st.cur)) st.queue = null;
   document.querySelectorAll(".switch button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
+  placeThumb();
   if (!Q.length) { $("#sheet").innerHTML = `<div class="summary"><h2>No questions yet</h2><p class="score-line">Practice questions will appear here once they are added.</p></div>`; return; }
   renderQuestion(focus);
 }
