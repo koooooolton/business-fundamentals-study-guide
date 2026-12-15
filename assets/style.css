@@ -263,3 +263,22 @@ body{background:transparent}
 /* browsers without page transitions (Firefox, older Safari) still get a soft arrival */
 @keyframes page-in{from{opacity:0;transform:translateY(10px)}}
 @supports not (view-transition-name:none){@media (prefers-reduced-motion:no-preference){main{animation:page-in .34s var(--ease-out) both}}}
+
+/* ---- fluid, part 4 ---- */
+/* glass catches the light: a soft highlight follows the mouse over interactive glass (set by nav.js) */
+@media (hover:hover) and (pointer:fine){
+  .opt,.pager a,.az a,.quiz-retry{position:relative;isolation:isolate}
+  .opt::after,.pager a::after,.az a::after,.quiz-retry::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity 260ms ease;background:radial-gradient(160px circle at var(--mx,50%) var(--my,50%),rgba(255,238,200,.10),transparent 70%)}
+  .opt:hover:not(:disabled)::after,.pager a:hover::after,.az a:hover::after,.quiz-retry:hover::after{opacity:1}
+}
+/* scroll edge: the header's hairline and shadow only appear once content slides under it */
+@supports (animation-timeline:scroll()){
+  @keyframes edge-in{from{border-bottom-color:transparent;box-shadow:0 10px 24px -20px transparent}to{border-bottom-color:var(--glass-edge);box-shadow:0 10px 24px -20px rgba(0,0,0,.85)}}
+  .site-header,.top{animation:edge-in linear both;animation-timeline:scroll(root);animation-range:0 72px}
+}
+/* people who ask for less transparency or more contrast get solid surfaces and firm edges */
+@media (prefers-reduced-transparency:reduce){
+  .site-header,.menu,.top,.rail{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--surface)!important}
+  .card,.formula,.table-wrap,.pager a,.az a,.sheet,.opt,.calc,.fb-card{background-color:var(--surface)}
+}
+@media (prefers-contrast:more){:root{--glass-edge:var(--muted)}}

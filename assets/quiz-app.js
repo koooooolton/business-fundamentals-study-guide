@@ -187,6 +187,10 @@ function startQueue(list) {
 }
 
 function openRail() { document.body.classList.add("rail-open"); $("#railBtn").setAttribute("aria-expanded", "true"); const c = $(".sec[aria-current]"); if (c) c.focus(); }
+const railDrawer = matchMedia("(max-width: 1239px)");
+swipeToClose($(".rail"), () => railDrawer.matches && document.body.classList.contains("rail-open"), () => closeRail(), (p, ms) => {
+  $(".rail").style.boxShadow = ms === undefined ? `0 0 0 100vmax rgba(20,16,8,${(.35 * p).toFixed(3)})` : "";
+});
 function closeRail() { if (!document.body.classList.contains("rail-open")) return; document.body.classList.remove("rail-open"); $("#railBtn").setAttribute("aria-expanded", "false"); }
 
 /* calculator: + − × ÷ ^ % and brackets, parsed without eval */

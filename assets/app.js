@@ -32,6 +32,11 @@
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
   body.querySelector('.menu-scrim').addEventListener('click', function () { setMenu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  var scrim = body.querySelector('.menu-scrim'), phone = matchMedia('(max-width: 720px)');
+  swipeToClose(nav, function () { return phone.matches && nav.classList.contains('open'); }, function () { setMenu(false); }, function (p, ms) {
+    scrim.style.transition = ms === undefined ? 'none' : 'opacity ' + ms + 'ms ease,visibility ' + ms + 'ms';
+    scrim.style.opacity = ms === undefined ? p : '';
+  });
 
   // per-page contents from headings (h3 nested under the preceding h2)
   var toc = document.querySelector('.toc');
